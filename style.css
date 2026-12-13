@@ -1,0 +1,445 @@
+:root {
+  --bg-light: #fff7fa;
+  --white: #ffffff;
+  --pink-light: #ffe3ec;
+  --pink-medium: #ff8fab;
+  --pink-primary: #fb6f92;
+  --pink-dark: #d6336c;
+  --text-dark: #3a2e39;
+  --text-muted: #7a6874;
+  --shadow: 0 10px 25px rgba(251, 111, 146, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Cairo", sans-serif;
+}
+
+body {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  min-height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* الأزرار */
+.btn {
+  border: none;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink-primary), var(--pink-dark));
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(214, 51, 108, 0.3);
+}
+
+.btn-secondary {
+  background-color: var(--pink-light);
+  color: var(--pink-dark);
+  display: inline-block;
+}
+
+.btn-google {
+  background-color: var(--white);
+  color: var(--text-dark);
+  border: 1.5px solid var(--pink-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-google img {
+  width: 20px;
+  height: 20px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* صفحة تسجيل الدخول */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at top right, #ffe3ec, #ffffff);
+}
+
+.auth-card {
+  background: var(--white);
+  width: 100%;
+  max-width: 420px;
+  padding: 35px 28px;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--pink-light);
+  text-align: center;
+}
+
+.brand-badge {
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.auth-card h1 {
+  color: var(--pink-dark);
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.input-group {
+  text-align: right;
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.input-group input,
+.input-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--pink-light);
+  outline: none;
+  font-size: 14px;
+  background-color: #fffcfd;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+  border-color: var(--pink-primary);
+}
+
+.divider {
+  margin: 18px 0;
+  position: relative;
+  text-align: center;
+}
+
+.divider::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--pink-light);
+}
+
+.divider span {
+  background: var(--white);
+  padding: 0 12px;
+  position: relative;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* شريط التنقل */
+.navbar {
+  background: var(--white);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(251, 111, 146, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--pink-dark);
+}
+
+.nav-links {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-dark);
+}
+
+.nav-btn.active {
+  background: var(--pink-light);
+  color: var(--pink-dark);
+}
+
+.nav-btn.logout {
+  color: #b02a37;
+}
+
+/* الصفحة الرئيسية والمنتجات */
+.page-section {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 25px 20px 60px;
+}
+
+.hero-banner {
+  background: linear-gradient(135deg, #ffe3ec, #ffffff);
+  border: 1px solid var(--pink-light);
+  padding: 28px;
+  border-radius: 22px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.hero-banner h2 {
+  color: var(--pink-dark);
+  margin-bottom: 6px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+.product-card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--pink-light);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  background-color: #fff0f5;
+}
+
+.product-info {
+  padding: 16px;
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.product-info h3 {
+  text-transform: capitalize;
+  color: var(--pink-dark);
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+/* صفحة الملف الشخصي */
+.profile-card {
+  background: var(--white);
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 30px;
+  border-radius: 24px;
+  border: 1px solid var(--pink-light);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.profile-photo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.avatar-preview-wrapper {
+  width: 160px;
+  height: 160px;
+  overflow: hidden;
+  border: 4px solid var(--pink-primary);
+  background: var(--pink-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-radius 0.3s ease;
+}
+
+.shape-circle {
+  border-radius: 50%;
+}
+
+.shape-square {
+  border-radius: 6px;
+}
+
+.shape-rounded {
+  border-radius: 28px;
+  width: 210px;
+  height: 150px;
+}
+
+.avatar-preview-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.15s ease;
+}
+
+.shape-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.shape-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--pink-medium);
+  background: var(--white);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.shape-btn.active {
+  background: var(--pink-primary);
+  color: var(--white);
+}
+
+.zoom-control {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.save-msg {
+  margin-top: 14px;
+  color: #198754;
+  font-weight: 700;
+}
+
+/* نافذة التفاصيل (Modal) */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(58, 46, 57, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 999;
+}
+
+.modal-content {
+  background: var(--white);
+  width: 100%;
+  max-width: 430px;
+  border-radius: 24px;
+  padding: 24px;
+  position: relative;
+  text-align: center;
+  border: 2px solid var(--pink-light);
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.modal-content img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 14px;
+}
+
+.modal-content h3 {
+  text-transform: capitalize;
+  font-size: 22px;
+  color: var(--pink-dark);
+  margin-bottom: 6px;
+}
+
+.modal-desc {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.price-box {
+  background: var(--bg-light);
+  border: 1px solid var(--pink-light);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+
+.price-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 15px;
+}
+
+.price-item strong {
+  color: var(--pink-dark);
+}

@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>متجر الخرز | Beaded Bags Store</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-light: #fff7fa;
+        --white: #ffffff;
+        --pink-light: #ffe3ec;
+        --pink-medium: #ff8fab;
+        --pink-primary: #fb6f92;
+        --pink-dark: #d6336c;
+        --text-dark: #3a2e39;
+        --text-muted: #7a6874;
+        --shadow: 0 10px 25px rgba(251, 111, 146, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Cairo", sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-light);
+        color: var(--text-dark);
+        min-height: 100vh;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .btn {
+        border: none;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--pink-primary),
+          var(--pink-dark)
+        );
+        color: var(--white);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(214, 51, 108, 0.3);
+      }
+
+      .btn-secondary {
+        background-color: var(--pink-light);
+        color: var(--pink-dark);
+        display: inline-block;
+      }
+
+      .btn-google {
+        background-color: var(--white);
+        color: var(--text-dark);
+        border: 1.5px solid var(--pink-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .btn-google img {
+        width: 20px;
+        height: 20px;
+      }
+
+      .full-width {
+        width: 100%;
+      }
+
+      /* صفحة تسجيل الدخول */
+      .auth-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: radial-gradient(circle at top right, #ffe3ec, #ffffff);
+      }
+
+      .auth-card {
+        background: var(--white);
+        width: 100%;
+        max-width: 420px;
+        padding: 35px 28px;
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--pink-light);
+        text-align: center;
+      }
+
+      .brand-badge {
+        background: var(--pink-light);
+        color: var(--pink-dark);
+        display: inline-block;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .auth-card h1 {
+        color: var(--pink-dark);
+        margin-bottom: 6px;
+      }
+
+      .subtitle {
+        color: var(--text-muted);
+        font-size: 14px;
+        margin-bottom: 22px;
+      }
+
+      .input-group {
+        text-align: right;
+        margin-bottom: 16px;
+      }
+
+      .input-group label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      .input-group input,
+      .input-group textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1.5px solid var(--pink-light);
+        outline: none;
+        font-size: 14px;
+        background-color: #fffcfd;
+      }
+
+      .input-group input:focus,
+      .input-group textarea:focus {
+        border-color: var(--pink-primary);
+      }
+
+      .divider {
+        margin: 18px 0;
+        position: relative;
+        text-align: center;
+      }
+
+      .divider::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--pink-light);
+      }
+
+      .divider span {
+        background: var(--white);
+        padding: 0 12px;
+        position: relative;
+        color: var(--text-muted);
+        font-size: 13px;
+      }
+
+      /* شريط التنقل */
+      .navbar {
+        background: var(--white);
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 15px rgba(251, 111, 146, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .logo {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--pink-dark);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 10px;
+      }
+
+      .nav-btn {
+        background: transparent;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        color: var(--text-dark);
+      }
+
+      .nav-btn.active {
+        background: var(--pink-light);
+        color: var(--pink-dark);
+      }
+
+      .nav-btn.logout {
+        color: #b02a37;
+      }
+
+      /* الصفحة الرئيسية */
+      .page-section {
+        max-width: 1150px;
+        margin: 0 auto;
+        padding: 25px 20px 60px;
+      }
+
+      .hero-banner {
+        background: linear-gradient(135deg, #ffe3ec, #ffffff);
+        border: 1px solid var(--pink-light);
+        padding: 28px;
+        border-radius: 22px;
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .hero-banner h2 {
+        color: var(--pink-dark);
+        margin-bottom: 6px;
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 22px;
+      }
+
+      .product-card {
+        background: var(--white);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--pink-light);
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.25s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .product-card img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        background-color: #fff0f5;
+      }
+
+      .product-info {
+        padding: 16px;
+        text-align: center;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .product-info h3 {
+        text-transform: capitalize;
+        color: var(--pink-dark);
+        font-size: 19px;
+        margin-bottom: 12px;
+      }
+
+      /* الملف الشخصي */
+      .profile-card {
+        background: var(--white);
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 30px;
+        border-radius: 24px;
+        border: 1px solid var(--pink-light);
+        box-shadow: var(--shadow);
+        text-align: center;
+      }
+
+      .profile-photo-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .avatar-preview-wrapper {
+        width: 160px;
+        height: 160px;
+        overflow: hidden;
+        border: 4px solid var(--pink-primary);
+        background: var(--pink-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: border-radius 0.3s ease;
+      }
+
+      .shape-circle {
+        border-radius: 50%;
+      }
+      .shape-square {
+        border-radius: 6px;
+      }
+      .shape-rounded {
+        border-radius: 28px;
+        width: 210px;
+        height: 150px;
+      }
+
+      .avatar-preview-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.15s ease;
+      }
+
+      .shape-buttons {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+
+      .shape-btn {
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--pink-medium);
+        background: var(--white);
+        cursor: pointer;
+        font-size: 13px;
+      }
+
+      .shape-btn.active {
+        background: var(--pink-primary);
+        color: var(--white);
+      }
+
+      .zoom-control {
+        margin-top: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+      }
+
+      .save-msg {
+        margin-top: 14px;
+        color: #198754;
+        font-weight: 700;
+      }
+
+      /* نافذة التفاصيل */
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(58, 46, 57, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 999;
+      }
+
+      .modal-content {
+        background: var(--white);
+        width: 100%;
+        max-width: 430px;
+        border-radius: 24px;
+        padding: 24px;
+        position: relative;
+        text-align: center;
+        border: 2px solid var(--pink-light);
+      }
+
+      .close-btn {
+        position: absolute;
+        top: 12px;
+        left: 16px;
+        background: var(--pink-light);
+        color: var(--pink-dark);
+        border: none;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        font-size: 22px;
+        cursor: pointer;
+      }
+
+      .modal-content img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 16px;
+        margin-bottom: 14px;
+      }
+
+      .modal-content h3 {
+        text-transform: capitalize;
+        font-size: 22px;
+        color: var(--pink-dark);
+        margin-bottom: 6px;
+      }
+
+      .modal-desc {
+        color: var(--text-muted);
+        font-size: 14px;
+        margin-bottom: 16px;
+      }
+
+      .price-box {
+        background: var(--bg-light);
+        border: 1px solid var(--pink-light);
+        border-radius: 14px;
+        padding: 12px 16px;
+        margin-bottom: 18px;
+      }
+
+      .price-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 0;
+        font-size: 15px;
+      }
+
+      .price-item strong {
+        color: var(--pink-dark);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. صفحة تسجيل الدخول -->
+    <section id="login-page" class="auth-container">
+      <div class="auth-card">
+        <div class="brand-badge">✨ عالم الخرز اليدوي ✨</div>
+        <h1>تسجيل الدخول</h1>
+        <p class="subtitle">أهلاً بكِ في متجرنا للشنط المصنوعة يدوياً بكل حب</p>
+
+        <div class="input-group">
+          <label for="email">البريد الإلكتروني</label>
+          <input type="email" id="email" placeholder="example@gmail.com" />
+        </div>
+
+        <div class="input-group">
+          <label for="password">كلمة المرور</label>
+          <input type="password" id="password" placeholder="••••••••" />
+        </div>
+
+        <button
+          type="button"
+          onclick="handleLogin()"
+          class="btn btn-primary full-width"
+        >
+          تسجيل الدخول
+        </button>
+
+        <div class="divider"><span>أو</span></div>
+
+        <button
+          type="button"
+          onclick="handleGoogleLogin()"
+          class="btn btn-google full-width"
+        >
+          <img
+            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+            alt="Google"
+          />
+          المتابعة باستخدام حساب Google
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. التطبيق الرئيسي -->
+    <div id="main-app" class="hidden">
+      <header class="navbar">
+        <div class="logo">🌸 متجر الخرز</div>
+        <nav class="nav-links">
+          <button
+            type="button"
+            id="nav-home"
+            class="nav-btn active"
+            onclick="switchPage('home-page', this)"
+          >
+            الصفحة الرئيسية
+          </button>
+          <button
+            type="button"
+            id="nav-profile"
+            class="nav-btn"
+            onclick="switchPage('profile-page', this)"
+          >
+            الملف الشخصي
+          </button>
+          <button type="button" class="nav-btn logout" onclick="handleLogout()">
+            خروج
+          </button>
+        </nav>
+      </header>
+
+      <!-- الصفحة الأساسية -->
+      <main id="home-page" class="page-section">
+        <div class="hero-banner">
+          <h2>تشكيلة شنط الخرز الفاخرة</h2>
+          <p>اختاري تصميمك المفضل واطلبيه مباشرة عبر واتساب</p>
+        </div>
+        <div id="products-grid" class="products-grid"></div>
+      </main>
+
+      <!-- صفحة الملف الشخصي -->
+      <section id="profile-page" class="page-section hidden">
+        <div class="profile-card">
+          <h2>الملف الشخصي</h2>
+          <p class="subtitle">
+            أضيفي صورتك الشخصية وقصيها بالشكل المناسب، وأكملي بيانات التوصيل
+          </p>
+
+          <div class="profile-photo-section">
+            <div
+              class="avatar-preview-wrapper shape-circle"
+              id="avatar-wrapper"
+            >
+              <img
+                id="profile-avatar-img"
+                src="https://via.placeholder.com/160/ffe4ec/d63384?text=صورتك"
+                alt="صورة الملف الشخصي"
+              />
+            </div>
+
+            <div class="crop-controls">
+              <label for="avatar-upload" class="btn btn-secondary"
+                >اختيار صورة من الجهاز</label
+              >
+              <input
+                type="file"
+                id="avatar-upload"
+                accept="image/*"
+                hidden
+                onchange="uploadAvatar(this)"
+              />
+
+              <div class="shape-buttons">
+                <span>شكل القص:</span>
+                <button
+                  type="button"
+                  class="shape-btn active"
+                  onclick="changeShape('shape-circle', this)"
+                >
+                  دائري
+                </button>
+                <button
+                  type="button"
+                  class="shape-btn"
+                  onclick="changeShape('shape-square', this)"
+                >
+                  مربع
+                </button>
+                <button
+                  type="button"
+                  class="shape-btn"
+                  onclick="changeShape('shape-rounded', this)"
+                >
+                  مستطيل ناعم
+                </button>
+              </div>
+
+              <div class="zoom-control">
+                <label for="zoom-range">تكبير / تصغير الصورة:</label>
+                <input
+                  type="range"
+                  id="zoom-range"
+                  min="1"
+                  max="2.5"
+                  step="0.05"
+                  value="1"
+                  oninput="zoomAvatar(this.value)"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-form">
+            <div class="input-group">
+              <label for="user-name">الاسم الكامل</label>
+              <input type="text" id="user-name" placeholder="اكتبي اسمك هنا" />
+            </div>
+
+            <div class="input-group">
+              <label for="user-address">العنوان بالتفصيل</label>
+              <textarea
+                id="user-address"
+                rows="3"
+                placeholder="المدينة - الحي - الشارع - رقم المنزل"
+              ></textarea>
+            </div>
+
+            <button
+              type="button"
+              onclick="saveProfile()"
+              class="btn btn-primary full-width"
+            >
+              حفظ بيانات الملف الشخصي
+            </button>
+          </div>
+          <p id="save-msg" class="save-msg hidden">✅ تم حفظ بياناتك بنجاح!</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- نافذة عرض تفاصيل المنتج -->
+    <div
+      id="product-modal"
+      class="modal hidden"
+      onclick="closeModalOnBg(event)"
+    >
+      <div class="modal-content">
+        <button type="button" class="close-btn" onclick="closeModal()">
+          &times;
+        </button>
+        <img id="modal-img" src="" alt="صورة المنتج" />
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc" class="modal-desc"></p>
+
+        <div class="price-box">
+          <div class="price-item">
+            <span>السعر بالريال السعودي:</span>
+            <strong id="modal-price-sar"></strong>
+          </div>
+          <div class="price-item">
+            <span>السعر بالجنيه المصري:</span>
+            <strong id="modal-price-egp"></strong>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="buyNow()"
+          class="btn btn-primary full-width"
+        >
+          🛍️ شراء الآن (إرسال الطلب عبر واتساب)
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const products = [
+        {
+          id: 1,
+          name: "golden",
+          sar: 115,
+          egp: 480,
+          image: "images/golden.jpeg",
+          description:
+            "شنطة خرز لؤلؤي أنيقة بيد دائرية وسلسلة كتف ذهبية فاخرة.",
+        },
+        {
+          id: 2,
+          name: "heart",
+          sar: 80,
+          egp: 320,
+          image: "images/heart.jpeg",
+          description: "شنطة خرز على شكل قلب رقيق بحزام لؤلؤي ناعم.",
+        },
+        {
+          id: 3,
+          name: "cherry",
+          sar: 120,
+          egp: 500,
+          image: "images/cherry.jpeg",
+          description:
+            "شنطة خرز كريستال باللون الأحمر الكرزي اللامع مع سلسلة ذهبية.",
+        },
+        {
+          id: 4,
+          name: "midnight",
+          sar: 100,
+          egp: 400,
+          image: "images/midnight.jpeg",
+          description:
+            "شنطة خرز باللون الأسود الملكي بقفل ذهبي وحزام خرز طويل.",
+        },
+        {
+          id: 5,
+          name: "pink",
+          sar: 85,
+          egp: 350,
+          image: "images/pink.jpeg",
+          description: "شنطة خرز باللون الوردي الجذاب بتصميم عصري يدوي.",
+        },
+        {
+          id: 6,
+          name: "lavender dream",
+          sar: 65,
+          egp: 250,
+          image: "images/lavender.jpeg",
+          description: "شنطة خرز بلون اللافندر الهادئ مع خرز شفاف لامع.",
+        },
+        {
+          id: 7,
+          name: "bubbles",
+          sar: 60,
+          egp: 240,
+          image: "images/bubbles.jpeg",
+          description: "شنطة خرز لؤلؤي بيد كرات كبيرة مميزة وحزام طويل.",
+        },
+        {
+          id: 8,
+          name: "pearl",
+          sar: 85,
+          egp: 350,
+          image: "images/pearl.jpeg",
+          description: "شنطة خرز لؤلؤي كلاسيكية مع ميدالية حرف مميزة.",
+        },
+        {
+          id: 9,
+          name: "diamond",
+          sar: 75,
+          egp: 300,
+          image: "images/diamond.jpeg",
+          description: "شنطة خرز كريستال شفاف يعكس الإضاءة كالألماس.",
+        },
+        {
+          id: 10,
+          name: "rose",
+          sar: 70,
+          egp: 280,
+          image: "images/rose.jpeg",
+          description: "شنطة خرز وردي شفاف بتصميم أنثوي رقيق.",
+        },
+        {
+          id: 11,
+          name: "candy shine",
+          sar: 70,
+          egp: 280,
+          image: "images/candy-shine.jpeg",
+          description:
+            "شنطة خرز كريستال وردي لامع بتفاصيل براقة وحزام خرز أنيق.",
+        },
+      ];
+
+      const WHATSAPP_NUMBER = "201062773711";
+      let selectedProduct = null;
+
+      function handleLogin() {
+        const email = document.getElementById("email").value.trim();
+        const pass = document.getElementById("password").value.trim();
+        if (!email || !pass) {
+          alert("من فضلك أدخلي البريد الإلكتروني وكلمة المرور أولاً");
+          return;
+        }
+        openMainApp(email);
+      }
+
+      function handleGoogleLogin() {
+        openMainApp("google-user@gmail.com");
+      }
+
+      function openMainApp(email) {
+        try {
+          localStorage.setItem("isLoggedIn", "true");
+          if (email) localStorage.setItem("userEmail", email);
+        } catch (e) {}
+
+        document.getElementById("login-page").classList.add("hidden");
+        document.getElementById("main-app").classList.remove("hidden");
+        renderProducts();
+        loadProfileData();
+      }
+
+      function handleLogout() {
+        try {
+          localStorage.removeItem("isLoggedIn");
+        } catch (e) {}
+        document.getElementById("main-app").classList.add("hidden");
+        document.getElementById("login-page").classList.remove("hidden");
+      }
+
+      function switchPage(pageId, btn) {
+        document
+          .querySelectorAll(".nav-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("home-page").classList.add("hidden");
+        document.getElementById("profile-page").classList.add("hidden");
+        document.getElementById(pageId).classList.remove("hidden");
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById("products-grid");
+        grid.innerHTML = "";
+        products.forEach((p) => {
+          const card = document.createElement("div");
+          card.className = "product-card";
+          card.innerHTML = `
+          <img src="${p.image}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/300x250/ffe3ec/d6336c?text=${encodeURIComponent(p.name)}'" />
+          <div class="product-info">
+            <h3>${p.name}</h3>
+            <button type="button" class="btn btn-primary full-width" onclick="openProductDetails(${p.id})">عرض التفاصيل</button>
+          </div>
+        `;
+          grid.appendChild(card);
+        });
+      }
+
+      function openProductDetails(id) {
+        selectedProduct = products.find((p) => p.id === id);
+        if (!selectedProduct) return;
+        document.getElementById("modal-img").src = selectedProduct.image;
+        document.getElementById("modal-title").textContent =
+          selectedProduct.name;
+        document.getElementById("modal-desc").textContent =
+          selectedProduct.description;
+        document.getElementById("modal-price-sar").textContent =
+          selectedProduct.sar + " ريال";
+        document.getElementById("modal-price-egp").textContent =
+          selectedProduct.egp + " جنيه";
+        document.getElementById("product-modal").classList.remove("hidden");
+      }
+
+      function closeModal() {
+        document.getElementById("product-modal").classList.add("hidden");
+      }
+
+      function closeModalOnBg(e) {
+        if (e.target.id === "product-modal") closeModal();
+      }
+
+      function buyNow() {
+        if (!selectedProduct) return;
+        let profile = {};
+        let email = "غير مسجل";
+        try {
+          profile = JSON.parse(localStorage.getItem("userProfile") || "{}");
+          email = localStorage.getItem("userEmail") || "غير مسجل";
+        } catch (e) {}
+
+        const name = profile.name || "غير محدد";
+        const address = profile.address || "غير محدد";
+        const msg = `مرحباً، أرغب في شراء شنطة خرز من المتجر 🌸\n*اسم المنتج:* ${selectedProduct.name}\n*السعر:* ${selectedProduct.sar} ريال / ${selectedProduct.egp} جنيه\n------------------\n*بيانات العميل:*\n*الاسم:* ${name}\n*العنوان:* ${address}\n*البريد:* ${email}`;
+        window.open(
+          `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,
+          "_blank",
+        );
+      }
+
+      function uploadAvatar(input) {
+        const file = input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          document.getElementById("profile-avatar-img").src = e.target.result;
+          try {
+            localStorage.setItem("userAvatar", e.target.result);
+          } catch (err) {}
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function changeShape(shape, btn) {
+        document
+          .querySelectorAll(".shape-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("avatar-wrapper").className =
+          "avatar-preview-wrapper " + shape;
+        try {
+          localStorage.setItem("avatarShape", shape);
+        } catch (e) {}
+      }
+
+      function zoomAvatar(val) {
+        document.getElementById("profile-avatar-img").style.transform =
+          `scale(${val})`;
+        try {
+          localStorage.setItem("avatarZoom", val);
+        } catch (e) {}
+      }
+
+      function saveProfile() {
+        const name = document.getElementById("user-name").value.trim();
+        const address = document.getElementById("user-address").value.trim();
+        try {
+          localStorage.setItem(
+            "userProfile",
+            JSON.stringify({ name, address }),
+          );
+        } catch (e) {}
+        const msg = document.getElementById("save-msg");
+        msg.classList.remove("hidden");
+        setTimeout(() => msg.classList.add("hidden"), 3000);
+      }
+
+      function loadProfileData() {
+        try {
+          const profile = JSON.parse(
+            localStorage.getItem("userProfile") || "null",
+          );
+          if (profile) {
+            document.getElementById("user-name").value = profile.name || "";
+            document.getElementById("user-address").value =
+              profile.address || "";
+          }
+          const avatar = localStorage.getItem("userAvatar");
+          if (avatar)
+            document.getElementById("profile-avatar-img").src = avatar;
+          const shape = localStorage.getItem("avatarShape");
+          if (shape)
+            document.getElementById("avatar-wrapper").className =
+              "avatar-preview-wrapper " + shape;
+          const zoom = localStorage.getItem("avatarZoom");
+          if (zoom) {
+            document.getElementById("zoom-range").value = zoom;
+            document.getElementById("profile-avatar-img").style.transform =
+              `scale(${zoom})`;
+          }
+        } catch (e) {}
+      }
+
+      renderProducts();
+      try {
+        if (localStorage.getItem("isLoggedIn") === "true") openMainApp();
+      } catch (e) {}
+    </script>
+  </body>
+</html>
